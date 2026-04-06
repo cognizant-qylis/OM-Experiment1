@@ -1,0 +1,41 @@
+{
+  "asset_name": "orders",
+  "asset_type": "table",
+  "description": "Order transaction data with customer and product information",
+  "frequency": "hourly",
+  "sensitivity": "confidential",
+  "file_path": "/data/warehouse/orders.parquet",
+  "data_owner": "alice.johnson@company.com",
+  "domain": "finance",
+  "regulatory_frameworks": "SOX,GDPR",
+  "retention": "10 years",
+  "secondary_owner": "bob.smith@company.com",
+  "steward": "data.ops@company.com",
+  "schema_attributes": [
+    {
+      "name": "order_id",
+      "type": "integer",
+      "description": "Unique order identifier"
+    },
+    {
+      "name": "customer_id",
+      "type": "integer",
+      "description": "References customer table"
+    },
+    {
+      "name": "order_date",
+      "type": "timestamp",
+      "description": "When the order was placed"
+    },
+    {
+      "name": "total_amount",
+      "type": "decimal",
+      "description": "Total order value in USD"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Order status (pending, completed, cancelled)"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+Logging in...
+[OK] Authenticated
+
+======================================================================
+TABLES
+======================================================================
+
+Total Tables: 2
+
+>> test_db.sales_db.public_data.customers
+   Description: Customer data table with personal information
+
+Metadata:
+- asset_name: customers
+- asset_type: table
+- frequency: daily
+- sensitivity: PII
+- file_path: /data/customers.csv
+- data_owner: john.doe@company.com
+- domain: sales
+- regulatory_frameworks: GDPR,CCPA
+- retention: 7 years
+- secondary_owner: jane.smith@company.com
+- steward: data.steward@company.com
+   Columns: 5
+     * customer_id (INT)
+     * email (STRING)
+     * first_name (STRING)
+     * ... and 2 more
+
+>> test_db.sales_db.public_data.orders
+   Description: Order transaction data with customer and product information
+
+Metadata:
+- frequency: hourly
+- sensitivity: confidential
+- file_path: /data/warehouse/orders.parquet
+- data_owner: alice.johnson@company.com
+- domain: finance
+- regulatory_frameworks: SOX,GDPR
+- retention: 10 years
+- secondary_owner: bob.smith@company.com
+- steward: data.ops@company.com
+   Columns: 5
+     * order_id (INT)
+     * customer_id (INT)
+     * order_date (TIMESTAMP)
+     * ... and 2 more
+
+======================================================================
+DATABASES
+======================================================================
+
+Total Databases: 1
+
+>> test_db.sales_db
+
+======================================================================
+SCHEMAS
+======================================================================
+
+Total Schemas: 1
+
+>> test_db.sales_db.public_data
+
+======================================================================
+SWAGGER/OPENAPI ENDPOINTS
+======================================================================
+
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "OpenMetadata Assets API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8585"
+    }
+  ],
+  "paths": {
+    "/api/v1/tables": {
+      "get": {
+        "summary": "Get all tables",
+        "operationId": "getTables",
+        "tags": [
+          "Tables"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of results to return",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with list of tables",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fullyQualifiedName": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "columns": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "dataType": {
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/databases": {
+      "get": {
+        "summary": "Get all databases",
+        "operationId": "getDatabases",
+        "tags": [
+          "Databases"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of databases",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fullyQualifiedName": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/databaseSchemas": {
+      "get": {
+        "summary": "Get all schemas",
+        "operationId": "getSchemas",
+        "tags": [
+          "Schemas"
+        ],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of schemas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fullyQualifiedName": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
